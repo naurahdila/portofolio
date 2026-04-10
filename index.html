@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" data-theme="dark">
   <head>
     <meta charset="utf-8" />
@@ -8,14 +8,12 @@
       name="description"
       content="Portofolio pribadi - Universitas Airlangga"
     />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
       rel="stylesheet"
     />
-
     <style>
       :root {
         --bg: #ffffff;
@@ -23,12 +21,13 @@
         --muted: #f4f4f5;
         --card-bg: #ffffff;
         --border: #e4e4e7;
-        --accent: #a855f7; /* Ungu Utama */
+        --accent: #a855f7;
         --accent-dark: #7e22ce;
         --accent-glow: rgba(168, 85, 247, 0.2);
         --radius: 16px;
         --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
       }
+
       html[data-theme="dark"] {
         --bg: #09090b;
         --text: #ededed;
@@ -38,10 +37,10 @@
         --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
       }
 
-      /* Base Reset */
       * {
         box-sizing: border-box;
       }
+
       body {
         margin: 0;
         font-family: "Inter", sans-serif;
@@ -50,22 +49,24 @@
         line-height: 1.6;
         overflow-x: hidden;
       }
+
       a {
         text-decoration: none;
         color: inherit;
         transition: color 0.2s;
       }
+
       img {
         display: block;
         max-width: 100%;
         height: auto;
       }
 
-      /* Layout Utility */
       .container {
         width: min(1100px, 90%);
         margin-inline: auto;
       }
+
       section {
         padding: 80px 0;
       }
@@ -79,12 +80,14 @@
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
       }
+
       .nav-inner {
         display: flex;
         justify-content: space-between;
         align-items: center;
         height: 70px;
       }
+
       .logo {
         font-weight: 900;
         font-size: 1.2rem;
@@ -96,12 +99,14 @@
         display: flex;
         gap: 24px;
       }
+
       .nav-links a {
         font-size: 0.9rem;
         font-weight: 500;
         opacity: 0.7;
         transition: all 0.2s;
       }
+
       .nav-links a:hover {
         opacity: 1;
         color: var(--accent);
@@ -121,21 +126,25 @@
         font-size: 0.95rem;
         gap: 8px;
       }
+
       .btn-primary {
         background: var(--accent);
         color: white;
         box-shadow: 0 4px 20px var(--accent-glow);
       }
+
       .btn-primary:hover {
         transform: translateY(-2px);
         background: var(--accent-dark);
         box-shadow: 0 8px 30px var(--accent-glow);
       }
+
       .btn-outline {
         border-color: var(--border);
         background: transparent;
         color: var(--text);
       }
+
       .btn-outline:hover {
         border-color: var(--accent);
         color: var(--accent);
@@ -151,7 +160,7 @@
         place-items: center;
       }
 
-      /* Section Styling (Kotak Ungu Style) */
+      /* Section Title */
       .section-title {
         text-align: center;
         margin-bottom: 50px;
@@ -159,12 +168,14 @@
         display: inline-block;
         width: 100%;
       }
+
       .section-title h2 {
         font-size: 2.2rem;
         margin: 0;
         position: relative;
         z-index: 2;
       }
+
       .section-title span {
         color: var(--accent);
         font-weight: 600;
@@ -174,6 +185,7 @@
         text-transform: uppercase;
         letter-spacing: 1px;
       }
+
       .section-title::after {
         content: "";
         position: absolute;
@@ -188,7 +200,7 @@
         border-radius: 12px;
       }
 
-      /* Cards Common Style */
+      /* Cards */
       .styled-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -197,29 +209,33 @@
         position: relative;
         overflow: hidden;
       }
+
       .styled-card:hover {
         border-color: var(--accent);
         box-shadow: 0 8px 30px var(--accent-glow);
         transform: translateY(-4px);
       }
 
-      /* Hero Section */
+      /* Hero */
       .hero {
         padding-top: 60px;
         padding-bottom: 40px;
         position: relative;
       }
+
       .hero-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 40px;
         align-items: center;
       }
+
       @media (min-width: 768px) {
         .hero-grid {
           grid-template-columns: 1.3fr 0.7fr;
         }
       }
+
       .hero-text h1 {
         font-size: clamp(2.5rem, 5vw, 4rem);
         font-weight: 900;
@@ -227,6 +243,7 @@
         margin-bottom: 24px;
         white-space: nowrap;
       }
+
       @media (max-width: 600px) {
         .hero-text h1 {
           white-space: normal;
@@ -251,28 +268,32 @@
         display: flex;
         justify-content: center;
       }
+
       .hero-img-wrap img {
         filter: drop-shadow(0 20px 40px rgba(168, 85, 247, 0.25));
         max-height: 480px;
         object-fit: contain;
       }
 
-      /* About Section */
+      /* About */
       .about-layout {
         display: grid;
         grid-template-columns: 1fr;
         gap: 50px;
       }
+
       @media (min-width: 800px) {
         .about-layout {
           grid-template-columns: 1fr 1fr;
           align-items: center;
         }
       }
+
       .about-content h2 {
         font-size: 2rem;
         margin-bottom: 1.5rem;
       }
+
       .about-content p {
         color: #888;
         margin-bottom: 1.5rem;
@@ -285,10 +306,12 @@
         gap: 20px;
         margin-top: 30px;
       }
+
       .stat-card {
         padding: 24px;
         text-align: center;
       }
+
       .stat-card strong {
         display: block;
         font-size: 2rem;
@@ -296,28 +319,85 @@
         font-weight: 800;
       }
 
-      .about-photos-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-      }
-      .about-photos-grid img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 12px;
-        transition: transform 0.3s;
-        border: 1px solid var(--border);
-      }
-      .about-photos-grid img:hover {
-        transform: scale(1.03);
-        border-color: var(--accent);
+      .about-photo-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
       }
 
-      /* Skills Section - CENTERED & ICON ONLY */
+      .about-photo-wrap::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(
+          circle,
+          var(--accent-glow) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .about-photo-wrap::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 2px dashed rgba(168, 85, 247, 0.3);
+        border-radius: 50%;
+        animation: spin 20s linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .about-single-photo {
+        width: 240px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        border: 3px solid var(--accent);
+        box-shadow: 0 20px 50px var(--accent-glow);
+        position: relative;
+        z-index: 1;
+        transition: border-radius 0.5s ease;
+        animation: morph 8s ease-in-out infinite;
+      }
+
+      @keyframes morph {
+        0%,
+        100% {
+          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        25% {
+          border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+        }
+
+        50% {
+          border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+        }
+
+        75% {
+          border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+        }
+      }
+
+      /* Skills */
       .skills-wrapper {
         position: relative;
       }
+
       .skills-container {
         display: flex;
         gap: 12px;
@@ -325,12 +405,9 @@
         padding: 10px 4px 20px 4px;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
-
-        /* RATA TENGAH untuk Desktop */
         justify-content: center;
       }
 
-      /* Agar di HP tidak terpotong (fallback ke rata kiri kalau layar kecil) */
       @media (max-width: 800px) {
         .skills-container {
           justify-content: flex-start;
@@ -340,10 +417,12 @@
       .skills-container::-webkit-scrollbar {
         height: 6px;
       }
+
       .skills-container::-webkit-scrollbar-thumb {
         background: var(--border);
         border-radius: 10px;
       }
+
       .skills-container::-webkit-scrollbar-thumb:hover {
         background: var(--accent);
       }
@@ -353,7 +432,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 60px; /* Ukuran pas logo */
+        width: 60px;
         height: 60px;
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -361,11 +440,13 @@
         transition: all 0.3s;
         cursor: help;
       }
+
       .skill-item img {
         width: 32px;
         height: 32px;
         object-fit: contain;
       }
+
       .skill-item:hover {
         border-color: var(--accent);
         box-shadow: 0 4px 20px var(--accent-glow);
@@ -373,73 +454,301 @@
         background: var(--muted);
       }
 
-      /* Projects Carousel */
-      .carousel-wrap {
-        position: relative;
-        overflow: hidden;
-        padding: 10px 0;
-      }
-      .carousel-track {
-        display: flex;
-        gap: 24px;
-        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        cursor: grab;
-      }
-      .carousel-track:active {
-        cursor: grabbing;
+      /* ===== PROJECTS GALLERY ===== */
+      .gallery-section {
+        margin-bottom: 60px;
       }
 
-      .project-card {
-        min-width: 340px;
-        max-width: 340px;
+      .gallery-header {
         display: flex;
-        flex-direction: column;
-      }
-      @media (max-width: 400px) {
-        .project-card {
-          min-width: 85vw;
-        }
-      }
-      .project-img {
-        height: 200px;
-        background: var(--muted);
-        overflow: hidden;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
         border-bottom: 1px solid var(--border);
       }
-      .project-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-      }
-      .project-card:hover .project-img img {
-        transform: scale(1.1);
-      }
-      .project-info {
-        padding: 24px;
-        flex: 1;
+
+      .gallery-header-left {
         display: flex;
         flex-direction: column;
-      }
-      .project-info h3 {
-        margin: 0 0 10px;
-        font-size: 1.2rem;
+        gap: 4px;
       }
 
-      .carousel-controls {
+      .gallery-category-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent);
+      }
+
+      .gallery-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .gallery-see-all {
         display: flex;
-        justify-content: flex-end;
-        gap: 12px;
-        margin-top: 24px;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent);
+        opacity: 0.8;
+        transition: opacity 0.2s;
+        white-space: nowrap;
       }
 
-      /* Experience Section - SCROLLABLE */
+      .gallery-see-all:hover {
+        opacity: 1;
+      }
+
+      .gallery-see-all svg {
+        transition: transform 0.2s;
+      }
+
+      .gallery-see-all:hover svg {
+        transform: translateX(4px);
+      }
+
+      /* Web & APK grid (landscape) */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 700px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 420px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== DESIGN GALLERY CAROUSEL (3:4 portrait cards) ===== */
+      .design-gallery-wrapper {
+        position: relative;
+      }
+
+      .design-carousel-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .carousel-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .carousel-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-glow);
+      }
+
+      .carousel-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .design-carousel-track-wrap {
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .design-carousel-track {
+        display: flex;
+        gap: 14px;
+        transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      }
+
+      /* Each design card: fixed width, 3:4 aspect ratio */
+      .design-card {
+        flex: 0 0 calc((100% - 28px) / 3);
+        /* show 3 at a time */
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        cursor: pointer;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s,
+          transform 0.3s;
+      }
+
+      @media (max-width: 700px) {
+        .design-card {
+          flex: 0 0 calc((100% - 14px) / 2);
+        }
+
+        /* 2 at a time on mobile */
+      }
+
+      @media (max-width: 420px) {
+        .design-card {
+          flex: 0 0 85%;
+        }
+
+        /* 1 at a time on small screens */
+      }
+
+      .design-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 8px 30px var(--accent-glow);
+        transform: translateY(-5px);
+      }
+
+      .design-card-img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+        background: var(--muted);
+      }
+
+      .design-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.75) 0%,
+          transparent 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 14px;
+      }
+
+      .design-card:hover .design-card-overlay {
+        opacity: 1;
+      }
+
+      .design-card-overlay-title {
+        color: white;
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .design-card-label {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        border-top: 1px solid var(--border);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Carousel dots */
+      .carousel-dots {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin-top: 14px;
+      }
+
+      .carousel-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--border);
+        transition: all 0.3s;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+
+      .carousel-dot.active {
+        background: var(--accent);
+        width: 18px;
+        border-radius: 3px;
+      }
+
+      /* Web/APK card */
+      .web-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .web-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 8px 30px var(--accent-glow);
+        transform: translateY(-6px);
+      }
+
+      .web-card-img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        background: var(--muted);
+      }
+
+      .web-card-info {
+        padding: 16px 18px;
+      }
+
+      .web-card-info h4 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .web-card-info p {
+        margin: 0 0 12px;
+        font-size: 0.82rem;
+        color: #888;
+        line-height: 1.5;
+      }
+
+      .web-card-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--accent-glow);
+        color: var(--accent);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+      }
+
+      /* Experience */
       .experience-box {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: 24px;
         padding: 30px;
-        box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.05);
       }
 
       .timeline-scroll-wrapper {
@@ -453,10 +762,12 @@
       .timeline-scroll-wrapper::-webkit-scrollbar {
         width: 6px;
       }
+
       .timeline-scroll-wrapper::-webkit-scrollbar-track {
         background: var(--muted);
         border-radius: 10px;
       }
+
       .timeline-scroll-wrapper::-webkit-scrollbar-thumb {
         background: var(--accent);
         border-radius: 10px;
@@ -466,16 +777,19 @@
         display: grid;
         gap: 0;
       }
+
       .timeline-item {
         position: relative;
         padding-left: 30px;
         padding-bottom: 30px;
         border-left: 2px solid var(--border);
       }
+
       .timeline-item:last-child {
         border-left: 2px solid transparent;
         padding-bottom: 0;
       }
+
       .timeline-item::before {
         content: "";
         position: absolute;
@@ -487,6 +801,7 @@
         border-radius: 50%;
         box-shadow: 0 0 0 4px var(--bg);
       }
+
       .timeline-content {
         background: var(--muted);
         padding: 16px 20px;
@@ -494,16 +809,19 @@
         transition: transform 0.2s;
         border: 1px solid transparent;
       }
+
       .timeline-item:hover .timeline-content {
         transform: translateX(5px);
         border-color: var(--accent);
         background: var(--card-bg);
       }
+
       .role {
         font-weight: 700;
         font-size: 1.1rem;
         color: var(--text);
       }
+
       .org {
         color: var(--accent);
         font-weight: 600;
@@ -511,12 +829,13 @@
         margin-bottom: 6px;
         display: block;
       }
+
       .desc {
         font-size: 0.9rem;
         color: #888;
       }
 
-      /* Contact Section */
+      /* Contact */
       .contact-card {
         background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
         padding: 60px 40px;
@@ -527,6 +846,7 @@
         overflow: hidden;
         box-shadow: 0 20px 40px -10px rgba(76, 29, 149, 0.5);
       }
+
       .contact-card::before {
         content: "";
         position: absolute;
@@ -541,12 +861,14 @@
         );
         pointer-events: none;
       }
+
       .contact-card h2 {
         font-size: 2.5rem;
         margin-bottom: 16px;
         position: relative;
         z-index: 2;
       }
+
       .contact-card p {
         font-size: 1.1rem;
         opacity: 0.9;
@@ -562,22 +884,24 @@
         color: var(--accent-dark);
         border: none;
       }
+
       .btn-white:hover {
         background: #f3f4f6;
         transform: translateY(-3px);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
       }
+
       .btn-transparent {
         background: rgba(255, 255, 255, 0.1);
         color: white;
         border: 1px solid rgba(255, 255, 255, 0.2);
       }
+
       .btn-transparent:hover {
         background: rgba(255, 255, 255, 0.2);
         border-color: white;
       }
 
-      /* Footer */
       footer {
         padding: 40px 0;
         text-align: center;
@@ -587,7 +911,6 @@
         margin-top: 40px;
       }
 
-      /* Mobile Menu */
       .mobile-toggle {
         display: none;
         background: none;
@@ -595,27 +918,31 @@
         color: var(--text);
         font-size: 1.5rem;
       }
+
       @media (max-width: 768px) {
         .nav-links {
           display: none;
         }
+
         .mobile-toggle {
           display: block;
         }
+
         .contact-card {
           padding: 40px 20px;
         }
+
         .contact-card h2 {
           font-size: 2rem;
         }
       }
     </style>
   </head>
+
   <body>
     <header class="nav">
       <div class="container nav-inner">
         <a href="#" class="logo">NAURAHDF</a>
-
         <nav class="nav-links">
           <a href="#about">About</a>
           <a href="#skills">Tools</a>
@@ -623,7 +950,6 @@
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
-
         <button
           class="btn btn-outline btn-icon"
           id="themeToggle"
@@ -655,6 +981,7 @@
       </div>
     </header>
 
+    <!-- HERO -->
     <section id="home" class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
@@ -665,7 +992,7 @@
           </p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
             <a
-              href="https://drive.google.com/file/d/1a0AciFG7cFEjQ81zfiinXFkeJPiVeUB1/view?usp=drive_link"
+              href="https://drive.google.com/file/d/12AKvkeJaXxmFcwziwyQNTYzHqSQ4ZuBy/view?usp=sharing"
               target="_blank"
               class="btn btn-primary"
               >Download CV</a
@@ -682,7 +1009,9 @@
               class="btn btn-outline"
               >GitHub</a
             >
-            <a href="https://wa.me/6282139521237" class="btn btn-outline">Contact</a>
+            <a href="https://wa.me/6282139521237" class="btn btn-outline"
+              >Contact</a
+            >
           </div>
         </div>
         <div class="hero-img-wrap">
@@ -691,14 +1020,17 @@
       </div>
     </section>
 
+    <!-- ABOUT -->
     <section id="about">
       <div class="container">
         <div class="about-layout">
-          <div class="about-photos-grid">
-            <img src="./img/nrh.png" data-ph="Activity 1" alt="Activity" />
-            <img src="./img/ekraf.png" data-ph="Activity 2" alt="Activity" />
-            <img src="./img/hima.png" data-ph="Activity 3" alt="Activity" />
-            <img src="./img/agi.jpg" data-ph="Activity 4" alt="Activity" />
+          <div class="about-photo-wrap">
+            <img
+              class="about-single-photo"
+              src="./img/nrh.png"
+              data-ph="Naurah"
+              alt="Naurah Dila"
+            />
           </div>
           <div class="about-content">
             <div
@@ -721,17 +1053,17 @@
             </p>
             <p>
               Active in various organizations such as <strong>HIMTI</strong> and
-              <strong>Karang Taruna</strong>, I have developed strong leadership
-              and project management capabilities.
+              <strong>Karang Taruna</strong>, and currently interning at the
+              <strong>UNAIR Halal Center</strong> and
+              <strong>Salam Umrah Travel</strong>, I have developed strong
+              leadership and project management capabilities.
             </p>
             <div class="stats-grid">
               <div class="stat-card styled-card">
-                <strong>6th</strong>
-                <span>Semester</span>
+                <strong>6th</strong><span>Semester</span>
               </div>
               <div class="stat-card styled-card">
-                <strong>3+</strong>
-                <span>Years Exp</span>
+                <strong>3+</strong><span>Years Exp</span>
               </div>
             </div>
           </div>
@@ -739,13 +1071,13 @@
       </div>
     </section>
 
+    <!-- SKILLS -->
     <section id="skills" style="background: var(--muted)">
       <div class="container">
         <div class="section-title">
           <h2>Tech & Tools</h2>
           <span>Swipe to see more</span>
         </div>
-
         <div class="skills-wrapper">
           <div class="skills-container">
             <div class="skill-item" title="Laravel">
@@ -813,126 +1145,591 @@
       </div>
     </section>
 
+    <!-- PROJECTS GALLERY -->
     <section id="projects">
       <div class="container">
         <div class="section-title">
           <h2>Featured Projects</h2>
-          <span>Slide to explore</span>
+          <span>gallery of works</span>
         </div>
 
-        <div class="carousel-wrap">
-          <div class="carousel-track" id="track">
-            <article class="project-card styled-card">
-              <div class="project-img">
-                <img src="./img/nora.png" data-ph="NORA Website" alt="NORA" />
-              </div>
-              <div class="project-info">
-                <h3>N.O.R.A Fashion</h3>
-                <p>
-                  E-commerce website for premium Muslim fashion with elegant UI.
-                </p>
-                <a
-                  href="https://naurahdila.github.io/N.O.R.A/"
-                  target="_blank"
-                  class="btn btn-outline"
-                  style="font-size: 0.8rem"
-                  >Live Demo</a
-                >
-              </div>
-            </article>
+        <!-- 1. Web & APK Projects -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Project Gallery</span>
+              <h3 class="gallery-title">Web & APK Development</h3>
+            </div>
+            <a
+              href="https://github.com/naurahdila"
+              target="_blank"
+              class="gallery-see-all"
+            >
+              See All
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
 
-            <article class="project-card styled-card">
-              <div class="project-img">
-                <img
-                  src="./img/bimbel.png"
-                  data-ph="BimbelHub"
-                  alt="BimbelHub"
-                />
+          <div class="gallery-grid">
+            <div class="web-card styled-card">
+              <img
+                class="web-card-img"
+                src="./img/nora.png"
+                data-ph="NORA Fashion"
+                alt="NORA Fashion"
+              />
+              <div class="web-card-info">
+                <h4>N.O.R.A Fashion</h4>
+                <p>E-commerce Muslim fashion dengan UI elegan dan modern.</p>
+                <div class="web-card-tags">
+                  <span class="tag">HTML/CSS</span>
+                  <a
+                    href="https://naurahdila.github.io/N.O.R.A/"
+                    target="_blank"
+                    class="tag"
+                  >
+                    Web
+                  </a>
+                </div>
               </div>
-              <div class="project-info">
-                <h3>BimbelHub Platform</h3>
-                <p>
-                  Smart tutoring finder platform connecting students with
-                  centers.
-                </p>
-                <a
-                  href="https://github.com/naurahdila/bimbelhub.git"
-                  target="_blank"
-                  class="btn btn-outline"
-                  style="font-size: 0.8rem"
-                  >Live Demo</a
-                >
-              </div>
-            </article>
+            </div>
 
-            <article class="project-card styled-card">
-              <div class="project-img">
-                <img
-                  src="./img/figma.png"
-                  data-ph="UI Design"
-                  alt="UI Design"
-                />
-              </div>
-              <div class="project-info">
-                <h3>BimbelHub UI Figma</h3>
-                <p>High-fidelity mobile app prototype designed in Figma.</p>
-                <a href="https://www.figma.com/design/nZiI2Jy05WaT8r6HBxaS7D/BimbelHub.?node-id=1-2&t=08sl614yUemXKtkR-1" class="btn btn-outline" style="font-size: 0.8rem"
-                  >View Figma</a
-                >
-              </div>
-            </article>
-
-            <article class="project-card styled-card">
-              <div class="project-img">
-                <img src="./img/be.png" data-ph="API Code" alt="Backend API" />
-              </div>
-              <div class="project-info">
-                <h3> Pelaporan Prestasi Mahasiswa</h3>
+            <div class="web-card styled-card">
+              <img
+                class="web-card-img"
+                src="./img/bimbel.png"
+                data-ph="BimbelHub"
+                alt="BimbelHub"
+              />
+              <div class="web-card-info">
+                <h4>BimbelHub Platform</h4>
                 <p>
-                  Robust RESTful API with Golang, JWT Auth, and Mongodb, Postgre database.
+                  Platform pencari les/bimbel cerdas untuk siswa dan orang tua.
                 </p>
-                <a href="https://github.com/naurahdila/laporan_prestasi.git" class="btn btn-outline" style="font-size: 0.8rem"
-                  >GitHub Repo</a
-                >
+                <div class="web-card-tags">
+                  <span class="tag">Laravel</span>
+                  <a
+                    href="https://github.com/naurahdila/bimbelhub"
+                    target="_blank"
+                    class="tag"
+                  >
+                    Aplikasi
+                  </a>
+                </div>
               </div>
-            </article>
+            </div>
 
-            <article class="project-card styled-card">
-              <div class="project-img">
-                <img src="./img/canva.png" data-ph="Canva Design" alt="Canva" />
+            <div class="web-card styled-card">
+              <img
+                class="web-card-img"
+                src="./img/be.png"
+                data-ph="API Prestasi"
+                alt="API Prestasi"
+              />
+              <div class="web-card-info">
+                <h4>Pelaporan Prestasi</h4>
+                <p>RESTful API dengan Golang, JWT Auth & MongoDB database.</p>
+                <div class="web-card-tags">
+                  <span class="tag">Golang</span>
+                  <a
+                    href="https://github.com/naurahdila/laporan_prestasi"
+                    target="_blank"
+                    class="tag"
+                  >
+                    API
+                  </a>
+                </div>
               </div>
-              <div class="project-info">
-                <h3>Visual Documentation</h3>
-                <p>
-                  Professional report layouts and presentation decks created in
-                  Canva.
-                </p>
-                <a href="#" class="btn btn-outline" style="font-size: 0.8rem"
-                  >View Design</a
-                >
-              </div>
-            </article>
+            </div>
           </div>
         </div>
 
-        <div class="carousel-controls">
-          <button class="nav-btn" id="prevBtn">&larr;</button>
-          <button class="nav-btn" id="nextBtn">&rarr;</button>
+        <!-- 2. Design Grafis AGI — CAROUSEL -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Design Project</span>
+              <h3 class="gallery-title">Aulad Gemilang Indonesia</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div class="design-carousel-nav">
+                <button
+                  class="carousel-btn"
+                  data-carousel="agi"
+                  data-dir="-1"
+                  aria-label="Sebelumnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button
+                  class="carousel-btn"
+                  data-carousel="agi"
+                  data-dir="1"
+                  aria-label="Selanjutnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="design-gallery-wrapper">
+            <div class="design-carousel-track-wrap">
+              <div class="design-carousel-track" id="carousel-agi">
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/AGI M.png"
+                    data-ph="AGI Design 1"
+                    alt="AGI Design 1"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title"
+                      >Social Media Post</span
+                    >
+                  </div>
+                  <div class="design-card-label">AGI — Poster Ucapan</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/AGI_N.png"
+                    data-ph="AGI Design 2"
+                    alt="AGI Design 2"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title"
+                      >Social Media Post</span
+                    >
+                  </div>
+                  <div class="design-card-label">AGI — Poster Ucapan</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/AGI_S.png"
+                    data-ph="AGI Design 3"
+                    alt="AGI Design 3"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title"
+                      >Social Media Post</span
+                    >
+                  </div>
+                  <div class="design-card-label">AGI — Poster Ucapan</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/AGI B.png"
+                    data-ph="AGI Design 4"
+                    alt="AGI Design 4"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Branding</span>
+                  </div>
+                  <div class="design-card-label">AGI — BRANDING</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/AGI BR.png"
+                    data-ph="AGI Design 5"
+                    alt="AGI Design 5"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Branding</span>
+                  </div>
+                  <div class="design-card-label">AGI — BRANDING</div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-agi"></div>
+          </div>
+        </div>
+
+        <!-- 3. Design Grafis Pusat Halal — CAROUSEL -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Design Project</span>
+              <h3 class="gallery-title">Unair Halal Center</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div class="design-carousel-nav">
+                <button
+                  class="carousel-btn"
+                  data-carousel="halal"
+                  data-dir="-1"
+                  aria-label="Sebelumnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button
+                  class="carousel-btn"
+                  data-carousel="halal"
+                  data-dir="1"
+                  aria-label="Selanjutnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="design-gallery-wrapper">
+            <div class="design-carousel-track-wrap">
+              <div class="design-carousel-track" id="carousel-halal">
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/halal1.png"
+                    data-ph="Halal Design 1"
+                    alt="Halal Design 1"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Pusat Halal — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/halal2.png"
+                    data-ph="Halal Design 2"
+                    alt="Halal Design 2"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Pusat Halal — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/halal3.png"
+                    data-ph="Halal Design 3"
+                    alt="Halal Design 3"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Pusat Halal — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/halal4.png"
+                    data-ph="Halal Design 4"
+                    alt="Halal Design 4"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Content Reels</span>
+                  </div>
+                  <div class="design-card-label">
+                    Pusat Halal — Content Reels
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-halal"></div>
+          </div>
+        </div>
+
+        <!-- 4. Design Grafis Travel Umroh — CAROUSEL -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Design Project</span>
+              <h3 class="gallery-title">Salam Umroh Travel</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div class="design-carousel-nav">
+                <button
+                  class="carousel-btn"
+                  data-carousel="umroh"
+                  data-dir="-1"
+                  aria-label="Sebelumnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button
+                  class="carousel-btn"
+                  data-carousel="umroh"
+                  data-dir="1"
+                  aria-label="Selanjutnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="design-gallery-wrapper">
+            <div class="design-carousel-track-wrap">
+              <div class="design-carousel-track" id="carousel-umroh">
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/travel1.jpeg"
+                    data-ph="Umroh Design 1"
+                    alt="Umroh Design 1"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Promo Paket</span>
+                  </div>
+                  <div class="design-card-label">
+                    Travel Umroh — Content Promo
+                  </div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/travel2.jpeg"
+                    data-ph="Umroh Design 2"
+                    alt="Umroh Design 2"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title"
+                      >Sosial Media Branding</span
+                    >
+                  </div>
+                  <div class="design-card-label">Travel Umroh — SOSMED</div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-umroh"></div>
+          </div>
+        </div>
+
+        <!-- 5. Design Grafis Lainnya — CAROUSEL -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Design Project</span>
+              <h3 class="gallery-title">Desain Grafis Lainnya</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div class="design-carousel-nav">
+                <button
+                  class="carousel-btn"
+                  data-carousel="lainnya"
+                  data-dir="-1"
+                  aria-label="Sebelumnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button
+                  class="carousel-btn"
+                  data-carousel="lainnya"
+                  data-dir="1"
+                  aria-label="Selanjutnya"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="design-gallery-wrapper">
+            <div class="design-carousel-track-wrap">
+              <div class="design-carousel-track" id="carousel-lainnya">
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/kartar1.png"
+                    data-ph="Kartar Design"
+                    alt="Design Lainnya 1"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed & Poster</span>
+                  </div>
+                  <div class="design-card-label">Kartar - Feed & Poster</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/remas1.png"
+                    data-ph="Remas Design"
+                    alt="Design Lainnya 2"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed & Poster</span>
+                  </div>
+                  <div class="design-card-label">Remas - Feed & Poster</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/xbanner.png"
+                    data-ph="HIMTI Design"
+                    alt="Design Lainnya 3"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">X BANNER</span>
+                  </div>
+                  <div class="design-card-label">X BANNER</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/depot.png"
+                    data-ph="Canva Design 2"
+                    alt="Design Lainnya 4"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">LOGO & POSTER</span>
+                  </div>
+                  <div class="design-card-label">Depot - LOGO & POSTER</div>
+                </div>
+                <div class="design-card">
+                  <img
+                    class="design-card-img"
+                    src="./img/makrab.png"
+                    data-ph="Misc Design"
+                    alt="Design Lainnya 5"
+                  />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Design</span>
+                  </div>
+                  <div class="design-card-label">Makrab TI - Feed Design</div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-lainnya"></div>
+          </div>
         </div>
       </div>
     </section>
 
-<section id="experience" style="background: var(--muted)">
+    <!-- EXPERIENCE -->
+    <section id="experience" style="background: var(--muted)">
       <div class="container">
         <div class="section-title">
           <h2>Experience</h2>
           <span>Organizational Journey</span>
         </div>
-
         <div class="experience-box">
           <div class="timeline-scroll-wrapper">
             <div class="timeline">
-              
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="role">Internship Media Branding</div>
+                  <span class="org">Unair Halal Center • 2026</span>
+                  <div class="desc">
+                    Managed media branding initiatives for Unair Halal Center,
+                    including content creation, visual design, and digital
+                    campaign strategies to enhance brand awareness.
+                  </div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="role">Internship Sosial Media Marketing</div>
+                  <span class="org">Salam Umroh Travel • 2026</span>
+                  <div class="desc">
+                    Developed and executed social media strategies, created
+                    engaging content, and optimized campaigns to boost audience
+                    engagement and brand awareness for Salam Umroh Travel.
+                  </div>
+                </div>
+              </div>
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Head of Creative Economy</div>
@@ -943,7 +1740,6 @@
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Head of Karang Taruna</div>
@@ -954,11 +1750,12 @@
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Tutor at Aulad Gemilang Indonesia</div>
-                  <span class="org">Demak Jaya and Benowo, Surabaya • 2022 - Present</span>
+                  <span class="org"
+                    >Demak Jaya and Benowo, Surabaya • 2022 - Present</span
+                  >
                   <div class="desc">
                     Teach and guide students using interactive learning methods,
                     provide regular evaluations, and create a positive and
@@ -966,18 +1763,18 @@
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Creative Designer</div>
-                  <span class="org">Aulad Gemilang Indonesia • 2023 - Present</span>
+                  <span class="org"
+                    >Aulad Gemilang Indonesia • 2023 - Present</span
+                  >
                   <div class="desc">
                     Designs branding assets and executes social media content
                     strategies for educational programs.
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Competition Certificate</div>
@@ -988,7 +1785,6 @@
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Linesman Division</div>
@@ -999,48 +1795,45 @@
                   </div>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
-                  <div class="role">Airlangga Badminton KSK Division Championship 2025</div>
+                  <div class="role">
+                    Airlangga Badminton KSK Division Championship 2025
+                  </div>
                   <span class="org">Airlangga University • 2025</span>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">KOOR PDD Teknik Cup 2024</div>
                   <span class="org">Vocational Faculty • 2024</span>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">PDD HIMTI Cares Vol 2</div>
                   <span class="org">Informatics Engineering • 2024</span>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">KSK Inisialisasi 2024</div>
                   <span class="org">Informatics Engineering • 2024</span>
                 </div>
               </div>
-
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Freelance URBN Coffee</div>
                   <span class="org">URBN Coffee • 2025</span>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact">
       <div class="container">
         <div class="contact-card">
@@ -1075,11 +1868,11 @@
     </footer>
 
     <script>
-      // 1. Placeholder Gambar
+      // ===== Image placeholders =====
       function svgPlaceholder(w, h, text) {
-        const bg = "#27272a";
-        const fg = "#a1a1aa";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" fill="${fg}">${text}</text></svg>`;
+        const bg = "#27272a",
+          fg = "#a1a1aa";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="${fg}">${text}</text></svg>`;
         return "data:image/svg+xml;base64," + btoa(svg);
       }
       document.querySelectorAll("img[data-ph]").forEach((img) => {
@@ -1090,71 +1883,150 @@
           img.src = svgPlaceholder(400, 300, img.getAttribute("data-ph"));
       });
 
-      // 2. Logic Carousel
-      const track = document.getElementById("track");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      let index = 0;
-
-      function updateCarousel() {
-        const cardWidth = track.children[0].getBoundingClientRect().width + 24;
-        track.style.transform = `translateX(-${index * cardWidth}px)`;
-      }
-
-      nextBtn.addEventListener("click", () => {
-        if (index < track.children.length - 1) {
-          index++;
-          updateCarousel();
-        }
-      });
-      prevBtn.addEventListener("click", () => {
-        if (index > 0) {
-          index--;
-          updateCarousel();
-        }
-      });
-
-      // Drag functionality
-      let isDown = false;
-      let startX;
-      let scrollLeft;
-      track.addEventListener("mousedown", (e) => {
-        isDown = true;
-        startX = e.pageX - track.offsetLeft;
-        track.style.cursor = "grabbing";
-      });
-      track.addEventListener("mouseleave", () => {
-        isDown = false;
-        track.style.cursor = "grab";
-      });
-      track.addEventListener("mouseup", () => {
-        isDown = false;
-        track.style.cursor = "grab";
-      });
-      track.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-      });
-
-      // 3. Theme Toggle
+      // ===== Theme Toggle =====
       const themeBtn = document.getElementById("themeToggle");
       const html = document.documentElement;
-
       const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
       const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-
       function updateIcon() {
-        const isDark = html.getAttribute("data-theme") === "dark";
-        themeBtn.innerHTML = isDark ? sunIcon : moonIcon;
+        themeBtn.innerHTML =
+          html.getAttribute("data-theme") === "dark" ? sunIcon : moonIcon;
       }
-
       themeBtn.addEventListener("click", () => {
-        const current = html.getAttribute("data-theme");
-        html.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+        html.setAttribute(
+          "data-theme",
+          html.getAttribute("data-theme") === "dark" ? "light" : "dark",
+        );
         updateIcon();
       });
       updateIcon();
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      // ===== Carousel Logic =====
+      const carousels = {};
+
+      function getVisibleCount(trackEl) {
+        const trackWidth = trackEl.parentElement.offsetWidth;
+        const cardEl = trackEl.querySelector(".design-card");
+        if (!cardEl) return 3;
+        const cardWidth = cardEl.offsetWidth + 14; // width + gap
+        return Math.round(trackWidth / cardWidth);
+      }
+
+      function initCarousel(id) {
+        const track = document.getElementById("carousel-" + id);
+        const dotsContainer = document.getElementById("dots-" + id);
+        if (!track) return;
+
+        const cards = track.querySelectorAll(".design-card");
+        const total = cards.length;
+
+        carousels[id] = { currentIndex: 0, total };
+
+        // Build dots
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement("button");
+          dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+          dot.addEventListener("click", () => goTo(id, i));
+          dotsContainer.appendChild(dot);
+        }
+
+        updateCarousel(id);
+      }
+
+      function updateCarousel(id) {
+        const track = document.getElementById("carousel-" + id);
+        const dotsContainer = document.getElementById("dots-" + id);
+        if (!track) return;
+
+        const state = carousels[id];
+        const cardEl = track.querySelector(".design-card");
+        if (!cardEl) return;
+
+        const gap = 14;
+        const cardWidth = cardEl.offsetWidth + gap;
+        const offset = state.currentIndex * cardWidth;
+        track.style.transform = `translateX(-${offset}px)`;
+
+        // Update dots
+        const dots = dotsContainer.querySelectorAll(".carousel-dot");
+        dots.forEach((d, i) =>
+          d.classList.toggle("active", i === state.currentIndex),
+        );
+
+        // Update buttons
+        const prevBtns = document.querySelectorAll(
+          `[data-carousel="${id}"][data-dir="-1"]`,
+        );
+        const nextBtns = document.querySelectorAll(
+          `[data-carousel="${id}"][data-dir="1"]`,
+        );
+        const visibleCount = getVisibleCount(track);
+        const maxIndex = Math.max(0, state.total - visibleCount);
+
+        prevBtns.forEach((b) => (b.disabled = state.currentIndex <= 0));
+        nextBtns.forEach((b) => (b.disabled = state.currentIndex >= maxIndex));
+      }
+
+      function goTo(id, index) {
+        const track = document.getElementById("carousel-" + id);
+        if (!track) return;
+        const visibleCount = getVisibleCount(track);
+        const maxIndex = Math.max(0, carousels[id].total - visibleCount);
+        carousels[id].currentIndex = Math.max(0, Math.min(index, maxIndex));
+        updateCarousel(id);
+      }
+
+      function slide(id, dir) {
+        if (!carousels[id]) return;
+        goTo(id, carousels[id].currentIndex + dir);
+      }
+
+      // Attach button events
+      document.querySelectorAll(".carousel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.carousel;
+          const dir = parseInt(btn.dataset.dir);
+          slide(id, dir);
+        });
+      });
+
+      // Touch/swipe support
+      function addSwipe(id) {
+        const track = document.getElementById("carousel-" + id);
+        if (!track) return;
+        let startX = 0;
+        track.parentElement.addEventListener(
+          "touchstart",
+          (e) => {
+            startX = e.touches[0].clientX;
+          },
+          { passive: true },
+        );
+        track.parentElement.addEventListener(
+          "touchend",
+          (e) => {
+            const diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
+          },
+          { passive: true },
+        );
+      }
+
+      // Init all carousels after DOM ready
+      const carouselIds = ["agi", "halal", "umroh", "lainnya"];
+      window.addEventListener("load", () => {
+        carouselIds.forEach((id) => {
+          initCarousel(id);
+          addSwipe(id);
+        });
+      });
+      window.addEventListener("resize", () => {
+        carouselIds.forEach((id) => {
+          if (carousels[id]) updateCarousel(id);
+        });
+      });
     </script>
   </body>
 </html>
