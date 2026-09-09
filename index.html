@@ -112,6 +112,12 @@
         color: var(--accent);
       }
 
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
       /* Buttons */
       .btn {
         display: inline-flex;
@@ -352,13 +358,8 @@
       }
 
       @keyframes spin {
-        from {
-          transform: rotate(0deg);
-        }
-
-        to {
-          transform: rotate(360deg);
-        }
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
       }
 
       .about-single-photo {
@@ -375,22 +376,10 @@
       }
 
       @keyframes morph {
-        0%,
-        100% {
-          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-        }
-
-        25% {
-          border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
-        }
-
-        50% {
-          border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
-        }
-
-        75% {
-          border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
-        }
+        0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+        50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+        75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
       }
 
       /* Skills */
@@ -531,7 +520,7 @@
         }
       }
 
-      /* ===== DESIGN GALLERY CAROUSEL (3:4 portrait cards) ===== */
+      /* ===== DESIGN GALLERY CAROUSEL ===== */
       .design-gallery-wrapper {
         position: relative;
       }
@@ -580,36 +569,27 @@
         will-change: transform;
       }
 
-      /* Each design card: fixed width, 3:4 aspect ratio */
       .design-card {
         flex: 0 0 calc((100% - 28px) / 3);
-        /* show 3 at a time */
         position: relative;
         border-radius: 14px;
         overflow: hidden;
         border: 1px solid var(--border);
         background: var(--card-bg);
         cursor: pointer;
-        transition:
-          border-color 0.3s,
-          box-shadow 0.3s,
-          transform 0.3s;
+        transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
       }
 
       @media (max-width: 700px) {
         .design-card {
           flex: 0 0 calc((100% - 14px) / 2);
         }
-
-        /* 2 at a time on mobile */
       }
 
       @media (max-width: 420px) {
         .design-card {
           flex: 0 0 85%;
         }
-
-        /* 1 at a time on small screens */
       }
 
       .design-card:hover {
@@ -629,11 +609,7 @@
       .design-card-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          to top,
-          rgba(0, 0, 0, 0.75) 0%,
-          transparent 50%
-        );
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 50%);
         opacity: 0;
         transition: opacity 0.3s;
         display: flex;
@@ -917,15 +893,41 @@
         border: none;
         color: var(--text);
         font-size: 1.5rem;
+        cursor: pointer;
       }
 
+      /* Responsive Mobile Adjustments */
       @media (max-width: 768px) {
-        .nav-links {
-          display: none;
-        }
-
         .mobile-toggle {
           display: block;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background: var(--bg);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          border-bottom: 1px solid var(--border);
+          gap: 20px;
+          
+          /* Animasi dropdown mobile */
+          transform: translateY(-150%);
+          opacity: 0;
+          z-index: -1;
+          transition: all 0.3s ease-in-out;
+          pointer-events: none;
+        }
+
+        /* Class untuk menu aktif di HP */
+        .nav-links.active {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
+          box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
         .contact-card {
@@ -943,41 +945,39 @@
     <header class="nav">
       <div class="container nav-inner">
         <a href="#" class="logo">NAURAHDF</a>
-        <nav class="nav-links">
+        
+        <nav class="nav-links" id="navLinks">
           <a href="#about">About</a>
           <a href="#skills">Tools</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
-        <button
-          class="btn btn-outline btn-icon"
-          id="themeToggle"
-          aria-label="Toggle Theme"
-        >
-          <svg
-            id="sunIcon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline btn-icon" id="themeToggle" aria-label="Toggle Theme">
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <!-- MOBILE TOGGLE DITAMBAHKAN DISINI -->
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -991,31 +991,14 @@
             pixel-perfect web experiences with modern tech.
           </p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap">
-            <a
-              href="https://drive.google.com/file/d/12AKvkeJaXxmFcwziwyQNTYzHqSQ4ZuBy/view?usp=sharing"
-              target="_blank"
-              class="btn btn-primary"
-              >Download CV</a
-            >
-            <a
-              href="https://www.linkedin.com/in/naurahdila/"
-              target="_blank"
-              class="btn btn-outline"
-              >LinkedIn</a
-            >
-            <a
-              href="https://github.com/naurahdila"
-              target="_blank"
-              class="btn btn-outline"
-              >GitHub</a
-            >
-            <a href="https://wa.me/6282139521237" class="btn btn-outline"
-              >Contact</a
-            >
+            <a href="https://drive.google.com/file/d/1xzzsh1b7f766GKHZsIvkRvWmMesl6zyx/view?usp=sharing" target="_blank" class="btn btn-primary">Download CV</a>
+            <a href="https://www.linkedin.com/in/naurahdila/" target="_blank" class="btn btn-outline">LinkedIn</a>
+            <a href="https://github.com/naurahdila" target="_blank" class="btn btn-outline">GitHub</a>
+            <a href="https://wa.me/6282139521237" class="btn btn-outline">Contact</a>
           </div>
         </div>
         <div class="hero-img-wrap">
-          <img src="img/naurah.png" alt="Naurah Dila" data-ph="Foto Naurah" />
+          <img src="img/4x6.png" alt="Naurah Dila" data-ph="Foto Naurah" />
         </div>
       </div>
     </section>
@@ -1025,42 +1008,24 @@
       <div class="container">
         <div class="about-layout">
           <div class="about-photo-wrap">
-            <img
-              class="about-single-photo"
-              src="./img/nrh.png"
-              data-ph="Naurah"
-              alt="Naurah Dila"
-            />
+            <img class="about-single-photo" src="./img/naurah.png" data-ph="Naurah" alt="Naurah Dila" />
           </div>
           <div class="about-content">
-            <div
-              class="section-title"
-              style="
-                text-align: left;
-                width: auto;
-                display: block;
-                margin-bottom: 20px;
-              "
-            >
+            <div class="section-title" style="text-align: left; width: auto; display: block; margin-bottom: 20px;">
               <h2>About Me</h2>
               <span style="display: inline-block">Who I Am</span>
             </div>
             <p>
-              I am a dedicated student majoring in
-              <strong>Informatics Engineering</strong>. My journey involves a
-              balance between technical coding skills and creative design
-              thinking.
+              I am a dedicated student majoring in <strong>Informatics Engineering</strong>. My journey involves a
+              balance between technical coding skills and creative design thinking.
             </p>
             <p>
-              Active in various organizations such as <strong>HIMTI</strong> and
-              <strong>Karang Taruna</strong>, and currently interning at the
-              <strong>UNAIR Halal Center</strong> and
-              <strong>Salam Umrah Travel</strong>, I have developed strong
-              leadership and project management capabilities.
+              Active in various organizations such as <strong>HIMTI</strong> and <strong>Karang Taruna</strong>, and currently interning at the
+              <strong>Telkom Akses Surabaya</strong> and <strong>Tax Bridge</strong>, I have developed strong leadership and project management capabilities.
             </p>
             <div class="stats-grid">
               <div class="stat-card styled-card">
-                <strong>6th</strong><span>Semester</span>
+                <strong>7th</strong><span>Semester</span>
               </div>
               <div class="stat-card styled-card">
                 <strong>3+</strong><span>Years Exp</span>
@@ -1080,66 +1045,21 @@
         </div>
         <div class="skills-wrapper">
           <div class="skills-container">
-            <div class="skill-item" title="Laravel">
-              <img
-                src="https://cdn.simpleicons.org/laravel/FF2D20"
-                alt="Laravel"
-              />
-            </div>
-            <div class="skill-item" title="Flutter">
-              <img
-                src="https://cdn.simpleicons.org/flutter/02569B"
-                alt="Flutter"
-              />
-            </div>
-            <div class="skill-item" title="Go">
-              <img src="https://cdn.simpleicons.org/go/00ADD8" alt="Go" />
-            </div>
-            <div class="skill-item" title="Canva">
-              <img
-                src="https://logos-world.net/wp-content/uploads/2020/02/Canva-Logo.png"
-                alt="Canva"
-              />
-            </div>
-            <div class="skill-item" title="Figma">
-              <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" />
-            </div>
-            <div class="skill-item" title="MongoDB">
-              <img
-                src="https://cdn.simpleicons.org/mongodb/47A248"
-                alt="MongoDB"
-              />
-            </div>
-            <div class="skill-item" title="MySQL">
-              <img src="https://cdn.simpleicons.org/mysql/4479A1" alt="MySQL" />
-            </div>
-            <div class="skill-item" title="HTML5">
-              <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML" />
-            </div>
-            <div class="skill-item" title="CSS3">
-              <img
-                src="https://cdn.freebiesupply.com/logos/large/2x/css3-logo-png-transparent.png"
-                alt="CSS"
-              />
-            </div>
-            <div class="skill-item" title="Python">
-              <img
-                src="https://cdn.simpleicons.org/python/3776AB"
-                alt="Python"
-              />
-            </div>
-            <div class="skill-item" title="Word">
-              <img
-                src="https://static.vecteezy.com/system/resources/previews/027/179/376/non_2x/microsoft-word-icon-logo-symbol-free-png.png"
-                alt="Word"
-              />
-            </div>
-            <div class="skill-item" title="Excel">
-              <img
-                src="https://i.pinimg.com/originals/1b/db/8a/1bdb8ac897512116cbac58ffe7560d82.png"
-                alt="Excel"
-              />
-            </div>
+            <div class="skill-item" title="Laravel"><img src="https://cdn.simpleicons.org/laravel/FF2D20" alt="Laravel" /></div>
+            <div class="skill-item" title="Flutter"><img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter" /></div>
+            <div class="skill-item" title="Go"><img src="https://cdn.simpleicons.org/go/00ADD8" alt="Go" /></div>
+            <div class="skill-item" title="Canva"><img src="https://logos-world.net/wp-content/uploads/2020/02/Canva-Logo.png" alt="Canva" /></div>
+            <div class="skill-item" title="Figma"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" /></div>
+            <div class="skill-item" title="MongoDB"><img src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB" /></div>
+            <div class="skill-item" title="MySQL"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="MySQL" /></div>
+            <div class="skill-item" title="Supabase"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" alt="Supabase" /></div>
+            <div class="skill-item" title="HTML5"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML" /></div>
+            <div class="skill-item" title="CSS3"><img src="https://cdn.freebiesupply.com/logos/large/2x/css3-logo-png-transparent.png" alt="CSS" /></div>
+            <div class="skill-item" title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" /></div>
+            <div class="skill-item" title="React.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" /></div>
+            <div class="skill-item" title="Python"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" /></div>
+            <div class="skill-item" title="Word"><img src="https://static.vecteezy.com/system/resources/previews/027/179/376/non_2x/microsoft-word-icon-logo-symbol-free-png.png" alt="Word" /></div>
+            <div class="skill-item" title="Excel"><img src="https://i.pinimg.com/originals/1b/db/8a/1bdb8ac897512116cbac58ffe7560d82.png" alt="Excel" /></div>
           </div>
         </div>
       </div>
@@ -1160,96 +1080,58 @@
               <span class="gallery-category-label">Project Gallery</span>
               <h3 class="gallery-title">Web & APK Development</h3>
             </div>
-            <a
-              href="https://github.com/naurahdila"
-              target="_blank"
-              class="gallery-see-all"
-            >
+            <a href="https://github.com/naurahdila" target="_blank" class="gallery-see-all">
               See All
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             </a>
           </div>
 
           <div class="gallery-grid">
             <div class="web-card styled-card">
-              <img
-                class="web-card-img"
-                src="./img/nora.png"
-                data-ph="NORA Fashion"
-                alt="NORA Fashion"
-              />
+              <img class="web-card-img" src="./img/nora.png" data-ph="NORA Fashion" alt="NORA Fashion" />
               <div class="web-card-info">
                 <h4>N.O.R.A Fashion</h4>
                 <p>E-commerce Muslim fashion dengan UI elegan dan modern.</p>
                 <div class="web-card-tags">
                   <span class="tag">HTML/CSS</span>
-                  <a
-                    href="https://naurahdila.github.io/N.O.R.A/"
-                    target="_blank"
-                    class="tag"
-                  >
-                    Web
-                  </a>
+                  <a href="https://naurahdila.github.io/N.O.R.A/" target="_blank" class="tag">Web</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- GRID DUPLIKAT YANG SALAH SUDAH DIHAPUS DISINI -->
+            <div class="web-card styled-card">
+              <img class="web-card-img" src="./img/valora.png" data-ph="Valora" alt="Valora" />
+              <div class="web-card-info">
+                <h4>Valora</h4>
+                <p>Visual Analytics For Location and Raster Operations</p>
+                <div class="web-card-tags">
+                  <span class="tag">React.js/CSS</span>
+                  <a href="https://telkomakses.ratakiri.my.id/" target="_blank" class="tag">Web</a>
                 </div>
               </div>
             </div>
 
             <div class="web-card styled-card">
-              <img
-                class="web-card-img"
-                src="./img/bimbel.png"
-                data-ph="BimbelHub"
-                alt="BimbelHub"
-              />
+              <img class="web-card-img" src="./img/bimbel.png" data-ph="BimbelHub" alt="BimbelHub" />
               <div class="web-card-info">
                 <h4>BimbelHub Platform</h4>
-                <p>
-                  Platform pencari les/bimbel cerdas untuk siswa dan orang tua.
-                </p>
+                <p>Platform pencari les/bimbel cerdas untuk siswa dan orang tua.</p>
                 <div class="web-card-tags">
                   <span class="tag">Laravel</span>
-                  <a
-                    href="https://github.com/naurahdila/bimbelhub"
-                    target="_blank"
-                    class="tag"
-                  >
-                    Aplikasi
-                  </a>
+                  <a href="https://github.com/naurahdila/bimbelhub" target="_blank" class="tag">Aplikasi</a>
                 </div>
               </div>
             </div>
 
             <div class="web-card styled-card">
-              <img
-                class="web-card-img"
-                src="./img/be.png"
-                data-ph="API Prestasi"
-                alt="API Prestasi"
-              />
+              <img class="web-card-img" src="./img/be.png" data-ph="API Prestasi" alt="API Prestasi" />
               <div class="web-card-info">
                 <h4>Pelaporan Prestasi</h4>
                 <p>RESTful API dengan Golang, JWT Auth & MongoDB database.</p>
                 <div class="web-card-tags">
                   <span class="tag">Golang</span>
-                  <a
-                    href="https://github.com/naurahdila/laporan_prestasi"
-                    target="_blank"
-                    class="tag"
-                  >
-                    API
-                  </a>
+                  <a href="https://github.com/naurahdila/laporan_prestasi" target="_blank" class="tag">API</a>
                 </div>
               </div>
             </div>
@@ -1265,43 +1147,11 @@
             </div>
             <div style="display: flex; align-items: center; gap: 16px">
               <div class="design-carousel-nav">
-                <button
-                  class="carousel-btn"
-                  data-carousel="agi"
-                  data-dir="-1"
-                  aria-label="Sebelumnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="agi" data-dir="-1" aria-label="Sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
-                <button
-                  class="carousel-btn"
-                  data-carousel="agi"
-                  data-dir="1"
-                  aria-label="Selanjutnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="agi" data-dir="1" aria-label="Selanjutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
               </div>
             </div>
@@ -1310,66 +1160,49 @@
             <div class="design-carousel-track-wrap">
               <div class="design-carousel-track" id="carousel-agi">
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/AGI M.png"
-                    data-ph="AGI Design 1"
-                    alt="AGI Design 1"
-                  />
+                  <img class="design-card-img" src="./img/AGI M.png" data-ph="AGI Design 1" alt="AGI Design 1" />
                   <div class="design-card-overlay">
-                    <span class="design-card-overlay-title"
-                      >Social Media Post</span
-                    >
+                    <span class="design-card-overlay-title">Social Media Post</span>
                   </div>
                   <div class="design-card-label">AGI — Poster Ucapan</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/AGI_N.png"
-                    data-ph="AGI Design 2"
-                    alt="AGI Design 2"
-                  />
+                  <img class="design-card-img" src="./img/AGI_N.png" data-ph="AGI Design 2" alt="AGI Design 2" />
                   <div class="design-card-overlay">
-                    <span class="design-card-overlay-title"
-                      >Social Media Post</span
-                    >
+                    <span class="design-card-overlay-title">Social Media Post</span>
                   </div>
                   <div class="design-card-label">AGI — Poster Ucapan</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/AGI_S.png"
-                    data-ph="AGI Design 3"
-                    alt="AGI Design 3"
-                  />
+                  <img class="design-card-img" src="./img/AGI_S.png" data-ph="AGI Design 3" alt="AGI Design 3" />
                   <div class="design-card-overlay">
-                    <span class="design-card-overlay-title"
-                      >Social Media Post</span
-                    >
+                    <span class="design-card-overlay-title">Social Media Post</span>
                   </div>
                   <div class="design-card-label">AGI — Poster Ucapan</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/AGI B.png"
-                    data-ph="AGI Design 4"
-                    alt="AGI Design 4"
-                  />
+                  <img class="design-card-img" src="./img/tilawah.png" data-ph="AGI Design 3" alt="AGI Design 3" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Social Media Post</span>
+                  </div>
+                  <div class="design-card-label">AGI — Poster Ucapan</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/ALL MAPLE.png" data-ph="AGI Design 2" alt="AGI Design 2" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Social Media Post</span>
+                  </div>
+                  <div class="design-card-label">AGI — Poster Ucapan</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/AGI B.png" data-ph="AGI Design 4" alt="AGI Design 4" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Branding</span>
                   </div>
                   <div class="design-card-label">AGI — BRANDING</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/AGI BR.png"
-                    data-ph="AGI Design 5"
-                    alt="AGI Design 5"
-                  />
+                  <img class="design-card-img" src="./img/AGI BR.png" data-ph="AGI Design 5" alt="AGI Design 5" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Branding</span>
                   </div>
@@ -1381,7 +1214,76 @@
           </div>
         </div>
 
-        <!-- 3. Design Grafis Pusat Halal — CAROUSEL -->
+        <!-- 3. Design CREATIVE TAX BRIDGE — CAROUSEL (ID SUDAH DIPERBAIKI MENJADI taxbridge) -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Design Project</span>
+              <h3 class="gallery-title">Tax Bridge</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <div class="design-carousel-nav">
+                <button class="carousel-btn" data-carousel="taxbridge" data-dir="-1" aria-label="Sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button class="carousel-btn" data-carousel="taxbridge" data-dir="1" aria-label="Selanjutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="design-gallery-wrapper">
+            <div class="design-carousel-track-wrap">
+              <div class="design-carousel-track" id="carousel-taxbridge">
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/BERSERTIFIKAT.png" data-ph="Feed Design " alt="Feed Design " />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/BERSERTIFIKAT2.png" data-ph="Feed Design" alt="Feed Design" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/bersertifikat3.png" data-ph="Feed Design" alt="Feed Design" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/KENDARAAN (2).png" data-ph="Feed Design" alt="Feed Design" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge— Feed</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/desil.png" data-ph="Feed Design" alt="Feed Design" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Feed Post</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge — Feed</div>
+                </div>
+                <div class="design-card">
+                  <img class="design-card-img" src="./img/closing.png" data-ph="Feed Design" alt="Feed Design" />
+                  <div class="design-card-overlay">
+                    <span class="design-card-overlay-title">Content Feed</span>
+                  </div>
+                  <div class="design-card-label">Tax Bridge — Content Feed</div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-dots" id="dots-taxbridge"></div>
+          </div>
+        </div>
+
+        <!-- 4. Design Grafis Pusat Halal — CAROUSEL -->
         <div class="gallery-section">
           <div class="gallery-header">
             <div class="gallery-header-left">
@@ -1390,43 +1292,11 @@
             </div>
             <div style="display: flex; align-items: center; gap: 16px">
               <div class="design-carousel-nav">
-                <button
-                  class="carousel-btn"
-                  data-carousel="halal"
-                  data-dir="-1"
-                  aria-label="Sebelumnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="halal" data-dir="-1" aria-label="Sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
-                <button
-                  class="carousel-btn"
-                  data-carousel="halal"
-                  data-dir="1"
-                  aria-label="Selanjutnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="halal" data-dir="1" aria-label="Selanjutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
               </div>
             </div>
@@ -1435,54 +1305,32 @@
             <div class="design-carousel-track-wrap">
               <div class="design-carousel-track" id="carousel-halal">
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/halal1.png"
-                    data-ph="Halal Design 1"
-                    alt="Halal Design 1"
-                  />
+                  <img class="design-card-img" src="./img/halal1.png" data-ph="Halal Design 1" alt="Halal Design 1" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed Post</span>
                   </div>
                   <div class="design-card-label">Pusat Halal — Feed</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/halal2.png"
-                    data-ph="Halal Design 2"
-                    alt="Halal Design 2"
-                  />
+                  <img class="design-card-img" src="./img/halal2.png" data-ph="Halal Design 2" alt="Halal Design 2" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed Post</span>
                   </div>
                   <div class="design-card-label">Pusat Halal — Feed</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/halal3.png"
-                    data-ph="Halal Design 3"
-                    alt="Halal Design 3"
-                  />
+                  <img class="design-card-img" src="./img/halal3.png" data-ph="Halal Design 3" alt="Halal Design 3" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed Post</span>
                   </div>
                   <div class="design-card-label">Pusat Halal — Feed</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/halal4.png"
-                    data-ph="Halal Design 4"
-                    alt="Halal Design 4"
-                  />
+                  <img class="design-card-img" src="./img/halal4.png" data-ph="Halal Design 4" alt="Halal Design 4" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Content Reels</span>
                   </div>
-                  <div class="design-card-label">
-                    Pusat Halal — Content Reels
-                  </div>
+                  <div class="design-card-label">Pusat Halal — Content Reels</div>
                 </div>
               </div>
             </div>
@@ -1490,7 +1338,7 @@
           </div>
         </div>
 
-        <!-- 4. Design Grafis Travel Umroh — CAROUSEL -->
+        <!-- 5. Design Grafis Travel Umroh — CAROUSEL -->
         <div class="gallery-section">
           <div class="gallery-header">
             <div class="gallery-header-left">
@@ -1499,43 +1347,11 @@
             </div>
             <div style="display: flex; align-items: center; gap: 16px">
               <div class="design-carousel-nav">
-                <button
-                  class="carousel-btn"
-                  data-carousel="umroh"
-                  data-dir="-1"
-                  aria-label="Sebelumnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="umroh" data-dir="-1" aria-label="Sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
-                <button
-                  class="carousel-btn"
-                  data-carousel="umroh"
-                  data-dir="1"
-                  aria-label="Selanjutnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="umroh" data-dir="1" aria-label="Selanjutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
               </div>
             </div>
@@ -1544,30 +1360,16 @@
             <div class="design-carousel-track-wrap">
               <div class="design-carousel-track" id="carousel-umroh">
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/travel1.jpeg"
-                    data-ph="Umroh Design 1"
-                    alt="Umroh Design 1"
-                  />
+                  <img class="design-card-img" src="./img/travel1.jpeg" data-ph="Umroh Design 1" alt="Umroh Design 1" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Promo Paket</span>
                   </div>
-                  <div class="design-card-label">
-                    Travel Umroh — Content Promo
-                  </div>
+                  <div class="design-card-label">Travel Umroh — Content Promo</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/travel2.jpeg"
-                    data-ph="Umroh Design 2"
-                    alt="Umroh Design 2"
-                  />
+                  <img class="design-card-img" src="./img/umroh.jpeg" data-ph="Umroh Design 2" alt="Umroh Design 2" />
                   <div class="design-card-overlay">
-                    <span class="design-card-overlay-title"
-                      >Sosial Media Branding</span
-                    >
+                    <span class="design-card-overlay-title">Sosial Media Branding</span>
                   </div>
                   <div class="design-card-label">Travel Umroh — SOSMED</div>
                 </div>
@@ -1577,7 +1379,7 @@
           </div>
         </div>
 
-        <!-- 5. Design Grafis Lainnya — CAROUSEL -->
+        <!-- 6. Design Grafis Lainnya — CAROUSEL -->
         <div class="gallery-section">
           <div class="gallery-header">
             <div class="gallery-header-left">
@@ -1586,43 +1388,11 @@
             </div>
             <div style="display: flex; align-items: center; gap: 16px">
               <div class="design-carousel-nav">
-                <button
-                  class="carousel-btn"
-                  data-carousel="lainnya"
-                  data-dir="-1"
-                  aria-label="Sebelumnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="lainnya" data-dir="-1" aria-label="Sebelumnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
-                <button
-                  class="carousel-btn"
-                  data-carousel="lainnya"
-                  data-dir="1"
-                  aria-label="Selanjutnya"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
+                <button class="carousel-btn" data-carousel="lainnya" data-dir="1" aria-label="Selanjutnya">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
               </div>
             </div>
@@ -1631,72 +1401,42 @@
             <div class="design-carousel-track-wrap">
               <div class="design-carousel-track" id="carousel-lainnya">
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/kartar1.png"
-                    data-ph="Kartar Design"
-                    alt="Design Lainnya 1"
-                  />
+                  <img class="design-card-img" src="./img/kartar1.png" data-ph="Kartar Design" alt="Design Lainnya 1" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed & Poster</span>
                   </div>
                   <div class="design-card-label">Kartar - Feed & Poster</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/remas1.png"
-                    data-ph="Remas Design"
-                    alt="Design Lainnya 2"
-                  />
+                  <img class="design-card-img" src="./img/remas1.png" data-ph="Remas Design" alt="Design Lainnya 2" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed & Poster</span>
                   </div>
                   <div class="design-card-label">Remas - Feed & Poster</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/xbanner.png"
-                    data-ph="HIMTI Design"
-                    alt="Design Lainnya 3"
-                  />
+                  <img class="design-card-img" src="./img/xbanner.png" data-ph="HIMTI Design" alt="Design Lainnya 3" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">X BANNER</span>
                   </div>
                   <div class="design-card-label">X BANNER</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/depot.png"
-                    data-ph="Canva Design 2"
-                    alt="Design Lainnya 4"
-                  />
+                  <img class="design-card-img" src="./img/depot.png" data-ph="Canva Design 2" alt="Design Lainnya 4" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">LOGO & POSTER</span>
                   </div>
                   <div class="design-card-label">Depot - LOGO & POSTER</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/makrab.png"
-                    data-ph="Misc Design"
-                    alt="Design Lainnya 5"
-                  />
+                  <img class="design-card-img" src="./img/makrab.png" data-ph="Misc Design" alt="Design Lainnya 5" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">Feed Design</span>
                   </div>
                   <div class="design-card-label">Makrab TI - Feed Design</div>
                 </div>
                 <div class="design-card">
-                  <img
-                    class="design-card-img"
-                    src="./img/figma.png"
-                    data-ph="Canva Design 2"
-                    alt="Design Lainnya 4"
-                  />
+                  <img class="design-card-img" src="./img/figma.png" data-ph="Canva Design 2" alt="Design Lainnya 4" />
                   <div class="design-card-overlay">
                     <span class="design-card-overlay-title">UI UX FIGMA</span>
                   </div>
@@ -1707,6 +1447,32 @@
             <div class="carousel-dots" id="dots-lainnya"></div>
           </div>
         </div>
+
+        <!-- 7. SECTION BARU KHUSUS SERTIFIKAT -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="gallery-header-left">
+              <span class="gallery-category-label">Achievements</span>
+              <h3 class="gallery-title">Certificates & Awards</h3>
+            </div>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="web-card styled-card">
+              <!-- Masukkan nama file sertifikat Anda di sini (misal: sertifikat1.png) -->
+              <img class="web-card-img" src="./img/sertif.jpeg" data-ph="Foto Sertifikat" alt="Competition Certificate" />
+              <div class="web-card-info">
+                <h4>Sosial Media Marketing Competition</h4>
+                <p>Award for participation/victory in a social media marketing strategy creation competition.</p>
+                <div class="web-card-tags">
+                  <span class="tag">Certificate</span>
+                  <span class="tag">Januari 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1722,8 +1488,30 @@
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-content">
+                  <div class="role">Internship TELKOM AKSES SURABAYA</div>
+                  <span class="org">TELKOM AKSES SURABAYA • August - November 2026</span>
+                  <div class="desc">
+                    I developed the Valora website to streamline the workflow of the SDI (Survey, Drawing, Inventory) division. My responsibilities included implementing a tagging feature encompassing UI/UX design and frontend development as well as assisting with the development of other features and compiling the Valora guidebook.
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="role">Team Sosial Media Creative</div>
+                  <span class="org">Tax Bridge • SEPTEMBER 2026 - Present</span>
+                  <div class="desc">
+                   Developed and executed social media strategies, created
+                   engaging content, visual design and optimized campaigns to boost audience
+                   engagement and brand awareness.
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-content">
                   <div class="role">Internship Media Branding</div>
-                  <span class="org">Unair Halal Center • 2026</span>
+                  <span class="org">Unair Halal Center • February - Mei 2026</span>
                   <div class="desc">
                     Managed media branding initiatives for Unair Halal Center,
                     including content creation, visual design, and digital
@@ -1731,10 +1519,11 @@
                   </div>
                 </div>
               </div>
+
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Internship Sosial Media Marketing</div>
-                  <span class="org">Salam Umroh Travel • 2026</span>
+                  <span class="org">Salam Umroh Travel • March - June 2026</span>
                   <div class="desc">
                     Developed and executed social media strategies, created
                     engaging content, and optimized campaigns to boost audience
@@ -1742,6 +1531,20 @@
                   </div>
                 </div>
               </div>
+
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="role">Creative Designer</div>
+                  <span class="org">Aulad Gemilang Indonesia • 2023 - Present</span>
+                  <div class="desc">
+                    Designs branding assets and executes social media content
+                    strategies for educational programs.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bagian sertifikat sudah dipindah ke Projects, maka ini dihapus -->
+
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Head of Creative Economy</div>
@@ -1752,6 +1555,7 @@
                   </div>
                 </div>
               </div>
+
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Head of Karang Taruna</div>
@@ -1762,12 +1566,11 @@
                   </div>
                 </div>
               </div>
+
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Tutor at Aulad Gemilang Indonesia</div>
-                  <span class="org"
-                    >Demak Jaya and Benowo, Surabaya • 2022 - Present</span
-                  >
+                  <span class="org">Demak Jaya and Benowo, Surabaya • 2022 - Present</span>
                   <div class="desc">
                     Teach and guide students using interactive learning methods,
                     provide regular evaluations, and create a positive and
@@ -1775,28 +1578,7 @@
                   </div>
                 </div>
               </div>
-              <div class="timeline-item">
-                <div class="timeline-content">
-                  <div class="role">Creative Designer</div>
-                  <span class="org"
-                    >Aulad Gemilang Indonesia • 2023 - Present</span
-                  >
-                  <div class="desc">
-                    Designs branding assets and executes social media content
-                    strategies for educational programs.
-                  </div>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-content">
-                  <div class="role">Competition Certificate</div>
-                  <span class="org">Sosial Media Marketing • 2024 January</span>
-                  <div class="desc">
-                    Designs branding assets and executes social media content
-                    strategies for educational programs.
-                  </div>
-                </div>
-              </div>
+
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Linesman Division</div>
@@ -1807,32 +1589,35 @@
                   </div>
                 </div>
               </div>
+              
               <div class="timeline-item">
                 <div class="timeline-content">
-                  <div class="role">
-                    Airlangga Badminton KSK Division Championship 2025
-                  </div>
+                  <div class="role">Airlangga Badminton KSK Division Championship 2025</div>
                   <span class="org">Airlangga University • 2025</span>
                 </div>
               </div>
+              
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">KOOR PDD Teknik Cup 2024</div>
                   <span class="org">Vocational Faculty • 2024</span>
                 </div>
               </div>
+              
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">PDD HIMTI Cares Vol 2</div>
                   <span class="org">Informatics Engineering • 2024</span>
                 </div>
               </div>
+              
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">KSK Inisialisasi 2024</div>
                   <span class="org">Informatics Engineering • 2024</span>
                 </div>
               </div>
+              
               <div class="timeline-item">
                 <div class="timeline-content">
                   <div class="role">Freelance URBN Coffee</div>
@@ -1854,20 +1639,9 @@
             Whether you have a project in mind or just want to connect, I'm
             always open to discussing new ideas and opportunities.
           </p>
-          <div
-            style="
-              display: flex;
-              gap: 16px;
-              justify-content: center;
-              flex-wrap: wrap;
-            "
-          >
-            <a href="mailto:nrhdilaf13@gmail.com" class="btn btn-white"
-              >Send Email</a
-            >
-            <a href="https://wa.me/6282139521237" class="btn btn-transparent"
-              >Chat WhatsApp</a
-            >
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="mailto:nrhdilaf13@gmail.com" class="btn btn-white">Send Email</a>
+            <a href="https://wa.me/6282139521237" class="btn btn-transparent">Chat WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1882,8 +1656,7 @@
     <script>
       // ===== Image placeholders =====
       function svgPlaceholder(w, h, text) {
-        const bg = "#27272a",
-          fg = "#a1a1aa";
+        const bg = "#27272a", fg = "#a1a1aa";
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="${fg}">${text}</text></svg>`;
         return "data:image/svg+xml;base64," + btoa(svg);
       }
@@ -1895,20 +1668,31 @@
           img.src = svgPlaceholder(400, 300, img.getAttribute("data-ph"));
       });
 
+      // ===== Mobile Navigation Toggle (DITAMBAHKAN) =====
+      const mobileToggle = document.getElementById("mobileToggle");
+      const navLinks = document.getElementById("navLinks");
+      
+      mobileToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      // Menutup menu jika salah satu link di-klik (UX untuk HP)
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+
       // ===== Theme Toggle =====
       const themeBtn = document.getElementById("themeToggle");
       const html = document.documentElement;
       const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
       const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       function updateIcon() {
-        themeBtn.innerHTML =
-          html.getAttribute("data-theme") === "dark" ? sunIcon : moonIcon;
+        themeBtn.innerHTML = html.getAttribute("data-theme") === "dark" ? sunIcon : moonIcon;
       }
       themeBtn.addEventListener("click", () => {
-        html.setAttribute(
-          "data-theme",
-          html.getAttribute("data-theme") === "dark" ? "light" : "dark",
-        );
+        html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
         updateIcon();
       });
       updateIcon();
@@ -1963,17 +1747,11 @@
 
         // Update dots
         const dots = dotsContainer.querySelectorAll(".carousel-dot");
-        dots.forEach((d, i) =>
-          d.classList.toggle("active", i === state.currentIndex),
-        );
+        dots.forEach((d, i) => d.classList.toggle("active", i === state.currentIndex));
 
         // Update buttons
-        const prevBtns = document.querySelectorAll(
-          `[data-carousel="${id}"][data-dir="-1"]`,
-        );
-        const nextBtns = document.querySelectorAll(
-          `[data-carousel="${id}"][data-dir="1"]`,
-        );
+        const prevBtns = document.querySelectorAll(`[data-carousel="${id}"][data-dir="-1"]`);
+        const nextBtns = document.querySelectorAll(`[data-carousel="${id}"][data-dir="1"]`);
         const visibleCount = getVisibleCount(track);
         const maxIndex = Math.max(0, state.total - visibleCount);
 
@@ -2009,25 +1787,17 @@
         const track = document.getElementById("carousel-" + id);
         if (!track) return;
         let startX = 0;
-        track.parentElement.addEventListener(
-          "touchstart",
-          (e) => {
-            startX = e.touches[0].clientX;
-          },
-          { passive: true },
-        );
-        track.parentElement.addEventListener(
-          "touchend",
-          (e) => {
-            const diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
-          },
-          { passive: true },
-        );
+        track.parentElement.addEventListener("touchstart", (e) => {
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+        track.parentElement.addEventListener("touchend", (e) => {
+          const diff = startX - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 40) slide(id, diff > 0 ? 1 : -1);
+        }, { passive: true });
       }
 
-      // Init all carousels after DOM ready
-      const carouselIds = ["agi", "halal", "umroh", "lainnya"];
+      // Init all carousels after DOM ready (DAFTAR ARRAY SUDAH DIPERBAIKI: taxbridge)
+      const carouselIds = ["agi", "taxbridge", "halal", "umroh", "lainnya"];
       window.addEventListener("load", () => {
         carouselIds.forEach((id) => {
           initCarousel(id);
